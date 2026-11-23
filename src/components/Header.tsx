@@ -66,30 +66,34 @@ export function Header() {
     >
       {/* Brand + single CTA — never mixed with section links */}
       <div
-        className={`mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 md:px-8 ${
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-5 md:px-8 ${
           compact ? "py-2.5" : "py-3.5"
         }`}
       >
-        <Link href="/" className="flex min-w-0 items-center">
+        <Link href="/" className="flex min-w-0 flex-1 items-center">
           <Image
             src="/images/logo.jpeg"
             alt={`${site.name} logo`}
             width={200}
             height={40}
-            className={`h-auto w-auto max-w-[200px] object-contain object-left transition-all md:max-w-[220px] ${
-              compact ? "h-8 md:h-9" : "h-9 md:h-10"
+            className={`h-auto w-auto max-w-[156px] object-contain object-left transition-all sm:max-w-[190px] md:max-w-[220px] ${
+              compact ? "h-7 sm:h-8 md:h-9" : "h-8 sm:h-9 md:h-10"
             }`}
             priority
           />
         </Link>
 
-        <div className="flex items-center gap-2.5">
-          <Button href="/admissions" variant="primary" className="hidden sm:inline-flex">
+        <div className="flex shrink-0 items-center gap-2">
+          <Button
+            href="/admissions"
+            variant="primary"
+            className="px-3 py-2 text-xs sm:px-4 sm:text-sm md:px-5 md:py-2.5"
+          >
             Apply Now
           </Button>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-ink md:hidden"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line text-ink sm:h-10 sm:w-10 md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}

@@ -18,13 +18,19 @@ export function CounsellorCta() {
             Speak with our admissions team or request the brochure on WhatsApp —{" "}
             {site.phones[0].number}.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+          <div className="mt-6 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button
+              href={whatsappUrl()}
+              className="w-full sm:w-auto"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Talk to Admissions
             </Button>
             <Button
               href={brochureWhatsappUrl()}
               variant="secondary"
+              className="w-full sm:w-auto"
               target="_blank"
               rel="noopener noreferrer"
             >

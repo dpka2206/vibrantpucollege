@@ -26,13 +26,27 @@ type ButtonAsButton = CommonProps & {
   href?: undefined;
 } & ComponentProps<"button">;
 
+function hasDisplayOverride(className: string) {
+  return /\b(hidden|block|inline-block|inline|flex|inline-flex|grid|contents)\b/.test(
+    className,
+  );
+}
+
 export function Button({
   children,
   variant = "primary",
   className = "",
   ...props
 }: ButtonAsLink | ButtonAsButton) {
-  const classes = `inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold tracking-wide transition duration-200 ${variants[variant]} ${className}`;
+  const display = hasDisplayOverride(className) ? "" : "inline-flex";
+  const classes = [
+    display,
+    "items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold tracking-wide whitespace-nowrap transition duration-200",
+    variants[variant],
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   if ("href" in props && props.href) {
     const { href, ...rest } = props;

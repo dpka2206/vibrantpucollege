@@ -38,16 +38,17 @@ export function FinalCta() {
           </p>
           <p className="mt-3 text-sm text-muted">“{site.quote}”</p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Button href="/admissions" variant="primary">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+          <Button href="/admissions" variant="primary" className="w-full sm:w-auto">
             Apply Now
           </Button>
-          <Button href={site.phones[0].href} variant="secondary">
+          <Button href={site.phones[0].href} variant="secondary" className="w-full sm:w-auto">
             Call Admissions
           </Button>
           <Button
             href={whatsappUrl()}
             variant="secondary"
+            className="w-full sm:w-auto"
             target="_blank"
             rel="noopener noreferrer"
           >

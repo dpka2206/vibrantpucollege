@@ -63,13 +63,14 @@ export function Hero() {
           <p className="animate-fade-up animate-delay-2 mt-4 text-lg text-white/95 md:text-xl">
             {site.tagline}
           </p>
-          <div className="animate-fade-up animate-delay-3 mt-8 flex flex-wrap gap-3">
-            <Button href="/admissions" variant="onDark" className="min-w-[140px]">
+          <div className="animate-fade-up animate-delay-3 mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap">
+            <Button href="/admissions" variant="onDark" className="w-full sm:w-auto sm:min-w-[140px]">
               Apply Now
             </Button>
             <Button
               href={brochureWhatsappUrl()}
               variant="ghost"
+              className="w-full sm:w-auto"
               target="_blank"
               rel="noopener noreferrer"
             >
