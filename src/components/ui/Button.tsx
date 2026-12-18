@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "onDark";
+type Variant = "primary" | "secondary" | "ghost" | "onDark" | "sun";
 
 const variants: Record<Variant, string> = {
   primary: "bg-brand text-white hover:bg-brand-deep",
@@ -9,6 +9,7 @@ const variants: Record<Variant, string> = {
     "bg-transparent text-ink border border-line hover:border-brand hover:text-brand",
   ghost:
     "bg-transparent text-white border border-white/40 hover:bg-white/10",
+  sun: "bg-sun text-navy-deep hover:bg-sun-deep",
   onDark: "bg-white text-navy-deep hover:bg-white/90",
 };
 
@@ -41,7 +42,7 @@ export function Button({
   const display = hasDisplayOverride(className) ? "" : "inline-flex";
   const classes = [
     display,
-    "items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold tracking-wide whitespace-nowrap transition duration-200",
+    "items-center justify-center gap-2 min-h-11 rounded-full px-6 py-2.5 text-sm font-bold tracking-wide whitespace-nowrap transition duration-200",
     variants[variant],
     className,
   ]

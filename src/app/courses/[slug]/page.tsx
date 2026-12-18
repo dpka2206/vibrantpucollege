@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FinalCta } from "@/components/FinalCta";
 import { Button } from "@/components/ui/Button";
@@ -38,7 +39,7 @@ export default async function CourseDetailPage({ params }: Props) {
         description={course.tagline}
       />
       <Section>
-        <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="grid items-start gap-10 xl:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="text-base leading-relaxed text-muted">{course.summary}</p>
             <ul className="mt-8 space-y-4">
@@ -67,6 +68,19 @@ export default async function CourseDetailPage({ params }: Props) {
             />
           </div>
         </div>
+      </Section>
+      <Section title="Other programmes" tone="soft">
+        <ul className="grid gap-4 md:grid-cols-2">
+          {courses.filter((c) => c.slug !== course.slug).map((c) => (
+            <li key={c.slug}>
+              <Link href={`/courses/${c.slug}`} className="block h-full rounded-2xl bg-white p-6 card card-link">
+                <span className="text-xs font-extrabold text-crimson">{c.focus}</span>
+                <span className="t-card block  text-navy-deep">{c.name}</span>
+                <span className="mt-1 block text-sm text-muted">{c.tagline}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
       <FinalCta />
     </>

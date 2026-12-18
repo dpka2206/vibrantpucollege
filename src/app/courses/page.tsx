@@ -21,27 +21,27 @@ export default function CoursesPage() {
         description="PUC academics paired with competitive coaching — designed by VAIL’s core faculty team."
       />
       <Section>
-        <div className="space-y-8">
+        <div className="space-y-6">
           {courses.map((course) => (
             <Link
               key={course.slug}
               href={`/courses/${course.slug}`}
-              className="grid overflow-hidden rounded-xl border border-line bg-surface transition hover:shadow-md md:grid-cols-[280px_1fr]"
+              className="rise group grid overflow-hidden card card-link md:grid-cols-[minmax(240px,2fr)_3fr]"
             >
-              <div className="relative min-h-[200px]">
+              <div className="relative min-h-[240px] overflow-hidden">
                 <Image
                   src={course.image}
                   alt={course.name}
                   fill
-                  className="object-cover"
-                  sizes="280px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 600px"
                 />
               </div>
               <div className="p-6 md:p-8">
                 <p className="text-xs font-semibold tracking-[0.18em] text-brand uppercase">
                   {course.duration} · {course.focus}
                 </p>
-                <h2 className="font-display mt-2 text-3xl font-semibold">{course.name}</h2>
+                <h2 className="t-section mt-2">{course.name}</h2>
                 <p className="mt-2 text-muted">{course.tagline}</p>
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{course.summary}</p>
                 <p className="mt-5 text-sm font-semibold text-brand">View program details →</p>

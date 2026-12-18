@@ -3,9 +3,10 @@ import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { courses } from "@/content/courses";
-import { aboutCopy, leadership } from "@/content/leadership";
+import { directors } from "@/content/faculty";
+import { aboutCopy } from "@/content/leadership";
+import { partners } from "@/content/partners";
 import { site } from "@/content/site";
-import { outcomes } from "@/content/stats";
 
 export const metadata: Metadata = {
   title: "Hey AI — College information",
@@ -31,22 +32,9 @@ export default function AiInfoPage() {
           <section>
             <h2 className="font-display text-2xl font-semibold text-ink">What this college is</h2>
             <p className="mt-3">{aboutCopy.intro}</p>
-            <p className="mt-3">{aboutCopy.availability}</p>
             <p className="mt-3">
               Tagline: {site.tagline}. Location: {site.address.full}.
             </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-semibold text-ink">Outcomes</h2>
-            <ul className="mt-3 list-disc space-y-1 pl-5">
-              {outcomes.map((item) => (
-                <li key={item.label}>
-                  {item.value.toLocaleString("en-IN")}
-                  {item.suffix} {item.label}
-                </li>
-              ))}
-            </ul>
           </section>
 
           <section>
@@ -72,16 +60,11 @@ export default function AiInfoPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-2xl font-semibold text-ink">Leadership</h2>
-            <ul className="mt-3 space-y-3">
-              <li>
-                <span className="font-semibold text-ink">{leadership.principal.name}</span> —{" "}
-                {leadership.principal.title}. {leadership.principal.quote}
-              </li>
-              <li>
-                <span className="font-semibold text-ink">{leadership.ceo.name}</span> —{" "}
-                {leadership.ceo.title}. {leadership.ceo.credentials}. {leadership.ceo.quote}
-              </li>
+            <h2 className="font-display text-2xl font-semibold text-ink">Trustees</h2>
+            <ul className="mt-3 space-y-2">
+              {directors.map((d) => (
+                <li key={d.id}><span className="font-semibold text-ink">{d.name}</span> — {d.office}. {d.bio}</li>
+              ))}
             </ul>
           </section>
 
@@ -89,11 +72,6 @@ export default function AiInfoPage() {
             <h2 className="font-display text-2xl font-semibold text-ink">Mission & vision</h2>
             <p className="mt-3">{aboutCopy.mission}</p>
             <p className="mt-3">{aboutCopy.vision}</p>
-            <ul className="mt-3 list-disc space-y-1 pl-5">
-              {aboutCopy.objectives.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
           </section>
 
           <section>
@@ -108,8 +86,8 @@ export default function AiInfoPage() {
               <li>Email: {site.email}</li>
               <li>WhatsApp: {site.whatsapp}</li>
               <li>
-                Sister institutes:{" "}
-                {site.sisterInstitutes.map((item) => item.name).join("; ")}
+                Academic partners:{" "}
+                {partners.map((item) => item.name).join("; ")}
               </li>
             </ul>
           </section>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FinalCta } from "@/components/FinalCta";
@@ -41,12 +42,15 @@ export default async function NewsDetailPage({ params }: Props) {
         description={post.excerpt}
       />
       <Section>
-        <article className="prose prose-neutral mx-auto max-w-3xl">
+        <article className="mx-auto max-w-3xl">
+          <div className="relative mb-8 aspect-[16/9] overflow-hidden rounded-2xl shadow-xl">
+            <Image src={post.image} alt="" fill preload sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
+          </div>
           <p className="text-base leading-relaxed text-muted">
             {post.excerpt}
           </p>
           <p className="mt-6 text-base leading-relaxed text-muted">
-            New Vibrant PU College at Kallabettu, Moodbidri offers residential PUC with integrated
+            New Vibrant PU College at Kallabettu, Moodubidire offers residential PUC with integrated
             Vistaara (NEET), Akanksha (JEE/CET) and Medical Excel pathways — backed by VAIL’s
             experienced faculty team, weekly testing, guided study hours, and campus hostel care.
           </p>

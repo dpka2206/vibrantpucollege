@@ -1,33 +1,20 @@
-type PageHeroProps = {
-  title: string;
-  description?: string;
-  eyebrow?: string;
-};
+import Image from "next/image";
+import Link from "next/link";
+
+type PageHeroProps = { title: string; description?: string; eyebrow?: string };
 
 export function PageHero({ title, description, eyebrow }: PageHeroProps) {
   return (
-    <div className="relative overflow-hidden bg-navy-deep text-white">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-90"
-        style={{
-          background:
-            "linear-gradient(115deg, rgba(13,122,79,0.35) 0%, transparent 48%)",
-        }}
-      />
-      <div className="relative mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-        {eyebrow && (
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-white/65">
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="font-display max-w-3xl text-4xl leading-tight font-semibold md:text-5xl">
-          {title}
-        </h1>
-        {description && (
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
-            {description}
-          </p>
-        )}
+    <div className="relative isolate flex min-h-[15rem] items-end overflow-hidden bg-navy-deep gutter py-10 text-white md:min-h-[19rem]">
+      <Image src="/images/campus/aerial.jpg" alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy/30" />
+      <div className="enter wrap">
+        <p className="t-eyebrow text-white/70">
+          <Link href="/" className="hover:text-sun">Home</Link>
+          {eyebrow && <span className="text-sun"> / {eyebrow}</span>}
+        </p>
+        <h1 className="t-page mt-3 max-w-3xl">{title}</h1>
+        {description && <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-white/85 md:text-lg">{description}</p>}
       </div>
     </div>
   );

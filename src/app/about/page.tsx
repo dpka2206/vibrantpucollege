@@ -1,93 +1,66 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FinalCta } from "@/components/FinalCta";
+import { Icon, type IconName } from "@/components/Icons";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
-import { aboutCopy, leadership } from "@/content/leadership";
-import { aboutStats } from "@/content/stats";
+import { directors } from "@/content/faculty";
+import { aboutCopy, principal } from "@/content/leadership";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Learn about New Vibrant PU College, VAIL, our mission, vision, and leadership at Moodbidri.",
-};
+export const metadata: Metadata = { title: "About Us", description: "Vision, mission, principal's message and trustees of New Vibrant PU College." };
+
+const purpose: { title: string; text: string; icon: IconName }[] = [
+  { title: "Our Vision", text: aboutCopy.vision, icon: "globe" },
+  { title: "Our Mission", text: aboutCopy.mission, icon: "award" },
+];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="About"
-        title="A flagship PU college by VAIL"
-        description="Vibrant Academy for Innovative Learning brings two decades of NEET, JEE and CET expertise into a residential college at Moodbidri."
-      />
-
-      <Section>
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
-            <Image
-              src="/images/campus/about.jpg"
-              alt="New Vibrant PU College campus"
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              priority
-            />
-          </div>
-          <div>
-            <p className="text-base leading-relaxed text-muted">{aboutCopy.intro}</p>
-            <p className="mt-4 text-base leading-relaxed text-muted">{aboutCopy.availability}</p>
-          </div>
-        </div>
-
-        <div className="mt-14 grid gap-6 sm:grid-cols-3">
-          {aboutStats.map((stat) => (
-            <div key={stat.label} className="rounded-xl border border-line bg-surface p-6 text-center">
-              <p className="font-display text-3xl font-semibold text-brand-deep">{stat.value}</p>
-              <p className="mt-2 text-sm tracking-wide text-muted uppercase">{stat.label}</p>
+      <PageHero eyebrow="About Us" title="Together we will make a difference" description={aboutCopy.intro} />
+      <Section tone="soft">
+        <ul className="grid gap-5 md:grid-cols-2">
+          {purpose.map((item) => (
+            <li key={item.title} className="rise rounded-2xl bg-white p-8 card">
+              <span className="icon-chip"><Icon name={item.icon} className="h-7 w-7" /></span>
+              <h2 className="font-display mt-4 text-2xl font-extrabold text-navy-deep">{item.title}</h2>
+              <p className="mt-2 text-base leading-relaxed text-muted">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section id="principal" eyebrow="Principal’s Message" title="From the Principal’s Desk" tone="cream">
+        <div className="grid items-start gap-10 xl:grid-cols-[0.8fr_1fr]">
+          <figure className="overflow-hidden rounded-2xl bg-white shadow-xl xl:sticky xl:top-28">
+            <div className="relative aspect-[3/2]">
+              <Image src={principal.image} alt={principal.name} fill sizes="(max-width: 1280px) 100vw, 600px" className="object-cover" />
             </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section tone="soft" title="Mission" description={aboutCopy.mission}>
-        <div className="grid gap-8 md:grid-cols-2">
-          <div>
-            <h3 className="font-display text-2xl font-semibold">Vision</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{aboutCopy.vision}</p>
-          </div>
-          <div>
-            <h3 className="font-display text-2xl font-semibold">Institutional objectives</h3>
-            <ul className="mt-3 space-y-3">
-              {aboutCopy.objectives.map((item) => (
-                <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <figcaption className="p-5">
+              <span className="t-card block  text-navy-deep">{principal.name}</span>
+              <span className="text-sm text-muted">{principal.title}</span>
+            </figcaption>
+          </figure>
+          <div className="max-w-2xl space-y-4 text-base leading-8">
+            {principal.message.map((p) => <p key={p}>{p}</p>)}
           </div>
         </div>
       </Section>
-
-      <Section title="From the leadership desk">
-        <div className="grid gap-8 md:grid-cols-2">
-          {[leadership.principal, leadership.ceo].map((person) => (
-            <article key={person.name} className="rounded-xl border border-line bg-surface p-6">
-              <div className="flex items-center gap-4">
-                <div className="relative h-16 w-16 overflow-hidden rounded-full">
-                  <Image src={person.image} alt={person.name} fill className="object-cover" />
-                </div>
-                <div>
-                  <h3 className="font-display text-xl font-semibold">{person.name}</h3>
-                  <p className="text-sm text-brand">{person.title}</p>
-                </div>
+      <Section eyebrow="Leadership" title="Trustees">
+        <ul className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
+          {directors.map((d) => (
+            <li key={d.id} className="rise flex gap-5 rounded-2xl bg-white p-5 card">
+              <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-xl bg-navy-soft">
+                <Image src={d.photo} alt={d.name} fill sizes="96px" className="object-cover object-top" />
               </div>
-              <p className="mt-5 text-sm leading-relaxed text-muted">{person.message}</p>
-            </article>
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-wide text-crimson">{d.office}</p>
+                <h3 className="t-card text-navy-deep">{d.name}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{d.bio}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
-
       <FinalCta />
     </>
   );
