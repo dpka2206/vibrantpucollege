@@ -44,14 +44,14 @@ export default function HomePage() {
           </div>
         </div>
         <div className="stats">
-          <div className="stats-in rv">
+          <div className="stats-in seven rv">
             <div>
-              <Counter end={613} />
-              <span>Students in II PUC 2026</span>
+              <Counter end={598} suffix="/600" />
+              <span>Highest II PUC 2026 score</span>
             </div>
             <div>
-              <Counter end={388} />
-              <span>Distinctions</span>
+              <Counter end={99.8} />
+              <span>Top JEE Main 2026 percentile</span>
             </div>
             <div>
               <Counter end={99.97} />
@@ -60,6 +60,18 @@ export default function HomePage() {
             <div>
               <Counter end={70} suffix="+" />
               <span>Faculty members</span>
+            </div>
+            <div>
+              <Counter end={29} />
+              <span>Years of teaching experience, our Principal</span>
+            </div>
+            <div>
+              <Counter end={12} suffix="+" />
+              <span>Hours a day with faculty on campus</span>
+            </div>
+            <div>
+              <b>24×7</b>
+              <span>CCTV on campus</span>
             </div>
           </div>
         </div>
@@ -185,7 +197,7 @@ export default function HomePage() {
             <article className="exam card lift rv" style={{ "--d": "0.14s" } as CSSProperties}>
               <div className="tag">K-CET</div>
               <div className="for">Karnataka CET</div>
-              <p>Covered in both streams. Rank 1 in 2026.</p>
+              <p>Covered in both streams. Rank 1 in Agriculture (Practical), 2026.</p>
             </article>
             <article className="exam card lift rv" style={{ "--d": "0.21s" } as CSSProperties}>
               <div className="tag">NATA</div>
@@ -239,7 +251,7 @@ export default function HomePage() {
           <div className="sec-h rv">
             <div>
               <h2>II PUC 2026 state rank holders</h2>
-              <p>100% pass result with 6 state ranks.</p>
+              <p>Five of our students are in the state top 10.</p>
             </div>
             <Link className="more-link" href="/achievements">
               All results
