@@ -22,7 +22,9 @@ export default function AchievementsPage() {
               <Link href="/">Home</Link> / Achievements
             </div>
             <h1>Results that speak for our students</h1>
-            <p>II PUC 2026: 100% pass, 6 state ranks, NEET 99.97 percentile, KCET Rank 1.</p>
+            <p>
+              II PUC 2026: 598/600 and five students in the state top 10. NEET 99.97 percentile, K-CET Rank 1 in Agriculture (Practical).
+            </p>
           </div>
         </div>
         <div className="stats">
@@ -32,12 +34,12 @@ export default function AchievementsPage() {
               <span>II PUC pass result</span>
             </div>
             <div>
-              <Counter end={6} />
-              <span>State ranks</span>
+              <Counter end={5} />
+              <span>Students in the state top 10</span>
             </div>
             <div>
-              <Counter end={18} />
-              <span>JEE Main 95+ percentile</span>
+              <Counter end={99.8} />
+              <span>Top JEE Main percentile</span>
             </div>
             <div>
               <Counter end={95} />
@@ -110,28 +112,6 @@ export default function AchievementsPage() {
                         </div>
                         <h3>Kishan S Mathad</h3>
                       </article>
-                    </div>
-                    <div className="puc-sum">
-                      <div>
-                        <b>613</b>
-                        <span>Appeared</span>
-                      </div>
-                      <div>
-                        <b>388</b>
-                        <span>Distinctions</span>
-                      </div>
-                      <div>
-                        <b>219</b>
-                        <span>First class</span>
-                      </div>
-                      <div>
-                        <b>06</b>
-                        <span>State ranks</span>
-                      </div>
-                      <div>
-                        <b>100%</b>
-                        <span>Pass result</span>
-                      </div>
                     </div>
                   </>
                 ),
@@ -233,24 +213,6 @@ export default function AchievementsPage() {
                           <span className="score">AIR 3125</span>
                           <span>JEE Advanced</span>
                         </div>
-                      </div>
-                    </div>
-                    <div className="bands">
-                      <div className="card">
-                        <b>6</b>
-                        <span>at 98+ percentile</span>
-                      </div>
-                      <div className="card">
-                        <b>18</b>
-                        <span>at 95+ percentile</span>
-                      </div>
-                      <div className="card">
-                        <b>32</b>
-                        <span>at 93+ percentile</span>
-                      </div>
-                      <div className="card">
-                        <b>32</b>
-                        <span>at 90+ percentile</span>
                       </div>
                     </div>
                   </>
