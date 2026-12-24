@@ -1,20 +1,22 @@
-# New Vibrant PU College — website v2
+# New Vibrant PU College website
 
-Static multi-page site (plain HTML, CSS and JavaScript, no build step).
-
-## Pages
-- `index.html` — home
-- `achievements.html`, `academics.html`, `scholarship.html`, `campus-life.html`, `contact.html`
-
-## Edit
-- Scholarship exam dates, centres, fee: the `SCHOLARSHIP` block at the top of `assets/site.js`
-- Styles: `assets/site.css`
-- Hero video: replace `media/hero.mp4` (poster: `img/hero-poster.jpg`)
+Built with Next.js (App Router), React and TypeScript.
 
 ## Run locally
-`npx serve -l 5500 .` then open http://localhost:5500
+```
+npm install
+npm run dev
+```
+Then open http://localhost:3000
+
+## Where things are
+- `src/app/` - one folder per page (`page.tsx`), plus the shared `layout.tsx` and all styles in `globals.css`
+- `src/components/` - header, footer, forms, tabs, map popup and other shared parts
+- `src/data/scholarship.ts` - scholarship exam dates, centres and fee
+- `src/data/site.ts` - menu links, WhatsApp number and map location
+- `public/img`, `public/media` - photos and the hero video
 
 ## Deploy
-Vercel serves the folder as-is (`vercel.json` turns off the framework build).
+Vercel detects Next.js and builds it automatically.
 
 Crafted by EditCo Media.
