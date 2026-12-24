@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://vibrantpucollege.com/sitemap.xml
-# AI systems: https://vibrantpucollege.com/llms.txt

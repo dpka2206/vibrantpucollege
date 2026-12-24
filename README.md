@@ -1,22 +1,20 @@
-# New Vibrant PU College Website
+# New Vibrant PU College — website v2
 
-Modern marketing site for [New Vibrant PU College](https://vibrantpucollege.com), built with Next.js and Tailwind CSS. Layout and section hierarchy are inspired by NIAT; brand colors, logo, photos, and content come from Vibrant.
+Static multi-page site (plain HTML, CSS and JavaScript, no build step).
+
+## Pages
+- `index.html` — home
+- `achievements.html`, `academics.html`, `scholarship.html`, `campus-life.html`, `contact.html`
+
+## Edit
+- Scholarship exam dates, centres, fee: the `SCHOLARSHIP` block at the top of `assets/site.js`
+- Styles: `assets/site.css`
+- Hero video: replace `media/hero.mp4` (poster: `img/hero-poster.jpg`)
 
 ## Run locally
+`npx serve -l 5500 .` then open http://localhost:5500
 
-```bash
-npm install
-npm run dev
-```
+## Deploy
+Vercel serves the folder as-is (`vercel.json` turns off the framework build).
 
-Open [http://localhost:3000](http://localhost:3000).
-
-## Scripts
-
-- `npm run dev` — development server
-- `npm run build` — production build
-- `npm start` — serve production build
-
-## Content
-
-Editable content lives in `src/content/` (courses, faculty, stats, news, leadership, campus). Images are in `public/images/`.
+Crafted by EditCo Media.
